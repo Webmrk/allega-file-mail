@@ -3,6 +3,9 @@
   'use strict';
   const { PDFDocument, PDFName, PDFNumber, PDFRawStream, PDFArray, PDFDict, PDFRef } = global.PDFLib;
 
+  // cartella di questo script: le librerie sono in ./lib accanto a compress.js
+  const LIB_BASE = new URL('lib/', document.currentScript ? document.currentScript.src : location.href).href;
+
   const PRESETS = {
     alta:      { label: 'Alta qualità',        maxPx: 2560, q: 0.85, pdfMaxPx: 2200, pdfQ: 0.80, dpi: 150 },
     bilanciata:{ label: 'Bilanciata',          maxPx: 1920, q: 0.75, pdfMaxPx: 1600, pdfQ: 0.70, dpi: 120 },
@@ -205,8 +208,8 @@
   let pdfjsPromise = null;
   function loadPdfJs() {
     if (!pdfjsPromise) {
-      pdfjsPromise = import(new URL('lib/pdf.min.mjs', location.href).href).then(m => {
-        m.GlobalWorkerOptions.workerSrc = new URL('lib/pdf.worker.min.mjs', location.href).href;
+      pdfjsPromise = import(LIB_BASE + 'pdf.min.mjs').then(m => {
+        m.GlobalWorkerOptions.workerSrc = LIB_BASE + 'pdf.worker.min.mjs';
         return m;
       });
     }

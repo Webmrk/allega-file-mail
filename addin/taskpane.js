@@ -221,6 +221,10 @@
     }
     if (groups.length && canAttach()) {
       html += `<button id="btnAttach" class="primary">${groups.length === 1 ? 'Allega a questa mail' : 'Allega la parte 1 qui e prepara le altre'}</button>`;
+    } else if (groups.length && !inOutlook) {
+      html += `<p class="hint">Scarica i file di ogni mail e allegali a mano nel tuo programma di posta${groups.length > 1 ? ', una mail per gruppo' : ''}.</p>`
+        + groups.map((g, k) => `<button class="primary dlgroup" data-g="${k}">⬇ Scarica ${groups.length > 1 ? `i file della mail ${k + 1} di ${groups.length}` : 'i file ottimizzati'} (${fmtSize(g.size)})</button>`).join('');
+      if (groups.length > 1) html += '<p class="hint">Consiglio: nell\'oggetto scrivi “(parte 1/' + groups.length + ')”, “(parte 2/' + groups.length + ')”… così chi riceve sa quante mail aspettarsi.</p>';
     } else if (groups.length && inOutlook) {
       html += '<p class="hint">Questa versione di Outlook non permette di allegare file da un componente aggiuntivo: scarica i file e allegali a mano.</p>';
     }
@@ -229,6 +233,10 @@
     box.innerHTML = html;
     box.classList.remove('hidden');
     box.querySelectorAll('[data-dl]').forEach(a => a.onclick = e => { e.preventDefault(); download(items[+a.dataset.dl]); });
+    box.querySelectorAll('.dlgroup').forEach(b => b.onclick = async () => {
+      for (const it of groups[+b.dataset.g].items) { download(it); await new Promise(r => setTimeout(r, 400)); }
+      b.textContent = '✅ ' + b.textContent.replace(/^⬇ /, '');
+    });
     const btn = $('btnAttach');
     if (btn) btn.onclick = () => attachPlan(btn);
   }
