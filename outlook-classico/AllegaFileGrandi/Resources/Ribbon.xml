@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<customUI xmlns="http://schemas.microsoft.com/office/2009/07/customui">
+  <ribbon>
+    <tabs>
+      <!-- scheda "Messaggio" della finestra di composizione -->
+      <tab idMso="TabNewMailMessage">
+        <group id="AFG_GroupCompose" label="Allega File Grandi">
+          <button id="AFG_BtnCompose" label="Ottimizza allegati" size="large"
+                  screentip="Ottimizza allegati"
+                  supertip="Comprime gli allegati di questa mail e, se sono troppo grandi, divide i PDF su piu' mail."
+                  getImage="GetImage" onAction="OnOttimizza" />
+        </group>
+      </tab>
+    </tabs>
+  </ribbon>
+</customUI>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<customUI xmlns="http://schemas.microsoft.com/office/2009/07/customui">
+  <ribbon>
+    <tabs>
+      <!-- scheda "Home" della finestra principale -->
+      <tab idMso="TabMail">
+        <group id="AFG_GroupHome" label="Allega File Grandi">
+          <button id="AFG_BtnHome" label="Invia file grandi" size="large"
+                  screentip="Invia file grandi"
+                  supertip="Scegli i file da inviare: li comprime e, se serve, li divide su piu' mail. Se stai rispondendo a una mail nel riquadro di lettura, lavora su quella risposta."
+                  getImage="GetImage" onAction="OnOttimizza" />
+        </group>
+      </tab>
+      <!-- scheda "Componenti aggiuntivi" (come gli altri add-in classici) -->
+      <tab idMso="TabAddIns">
+        <group id="AFG_GroupAddIns" label="Allega File Grandi">
+          <button id="AFG_BtnAddIns" label="Invia file grandi" size="large"
+                  screentip="Invia file grandi"
+                  supertip="Scegli i file da inviare: li comprime e, se serve, li divide su piu' mail."
+                  getImage="GetImage" onAction="OnOttimizza" />
+        </group>
+      </tab>
+    </tabs>
+  </ribbon>
+</customUI>

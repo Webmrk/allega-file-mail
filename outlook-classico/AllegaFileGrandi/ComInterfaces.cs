@@ -1,0 +1,33 @@
+using System;
+using System.Runtime.InteropServices;
+
+// Interfacce COM di Office dichiarate qui, cosi' non servono gli assembly di interoperabilita' (PIA)
+// e il progetto si compila senza Visual Studio / Office installati.
+namespace AllegaFileGrandi.Interop
+{
+    /// <summary>Extensibility.IDTExtensibility2: interfaccia di ogni componente aggiuntivo COM di Office.</summary>
+    [ComImport, Guid("B65AD801-ABAF-11D0-BB8B-00A0C90F2744"), InterfaceType(ComInterfaceType.InterfaceIsDual)]
+    public interface IDTExtensibility2
+    {
+        [DispId(1)]
+        void OnConnection([In, MarshalAs(UnmanagedType.IDispatch)] object application, [In] int connectMode,
+                          [In, MarshalAs(UnmanagedType.IDispatch)] object addInInst, [In, Out] ref Array custom);
+        [DispId(2)]
+        void OnDisconnection([In] int removeMode, [In, Out] ref Array custom);
+        [DispId(3)]
+        void OnAddInsUpdate([In, Out] ref Array custom);
+        [DispId(4)]
+        void OnStartupComplete([In, Out] ref Array custom);
+        [DispId(5)]
+        void OnBeginShutdown([In, Out] ref Array custom);
+    }
+
+    /// <summary>Office.IRibbonExtensibility: fornisce l'XML della barra multifunzione.</summary>
+    [ComImport, Guid("000C0396-0000-0000-C000-000000000046"), InterfaceType(ComInterfaceType.InterfaceIsDual)]
+    public interface IRibbonExtensibility
+    {
+        [DispId(1)]
+        [return: MarshalAs(UnmanagedType.BStr)]
+        string GetCustomUI([In, MarshalAs(UnmanagedType.BStr)] string ribbonId);
+    }
+}

@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Add-in COM per Outlook classico (Windows). Si compila con "dotnet build" anche senza Visual Studio. -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <OutputType>Library</OutputType>
+    <AssemblyName>AllegaFileGrandi</AssemblyName>
+    <RootNamespace>AllegaFileGrandi</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <!-- la versione dell'assembly resta fissa: e' scritta nel registro dall'installazione -->
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <Version>1.0.0</Version>
+    <Product>Allega File Grandi per Outlook</Product>
+    <Company>Allega File Grandi</Company>
+    <Description>Componente aggiuntivo per Outlook classico: comprime gli allegati e divide i PDF su piu' mail.</Description>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- copiamo noi pdfium.dll in x64\ e x86\ -->
+    <DocnetRuntime>none</DocnetRuntime>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 6.2.4 = ultima versione con licenza MIT (dalla 6.5 PDFsharp e' AGPL): NON aggiornare -->
+    <PackageReference Include="PDFsharp" Version="[6.2.4]" />
+    <!-- versioni allineate a quelle usate da PDFsharp -->
+    <PackageReference Include="System.Memory" Version="4.6.3" />
+    <PackageReference Include="Docnet.Core" Version="2.6.0" GeneratePathProperty="true" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\Ribbon.xml" LogicalName="AllegaFileGrandi.Ribbon.xml" />
+    <EmbeddedResource Include="Resources\RibbonExplorer.xml" LogicalName="AllegaFileGrandi.RibbonExplorer.xml" />
+    <EmbeddedResource Include="Resources\icon-64.png" LogicalName="AllegaFileGrandi.icon-64.png" />
+    <EmbeddedResource Include="Resources\icon-32.png" LogicalName="AllegaFileGrandi.icon-32.png" />
+  </ItemGroup>
+
+  <!-- motore PDFium (rendering pagine per la compressione forte), per Outlook a 64 e a 32 bit -->
+  <ItemGroup>
+    <None Include="$(PkgDocnet_Core)\runtimes\win-x64\native\pdfium.dll" Link="x64\pdfium.dll" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="$(PkgDocnet_Core)\runtimes\win-x86\native\pdfium.dll" Link="x86\pdfium.dll" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="$(PkgDocnet_Core)\runtimes\win-x64\native\LICENSE" Link="LICENSE-pdfium.txt" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+</Project>
