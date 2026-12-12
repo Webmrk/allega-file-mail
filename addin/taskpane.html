@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Allega File Grandi</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <link rel="stylesheet" href="taskpane.css">
+</head>
+<body>
+  <header><div class="title">Allega File Grandi</div></header>
+
+  <!-- invio a più parti in corso -->
+  <section id="queue" class="hidden"></section>
+
+  <section id="main">
+    <div id="drop" class="drop" tabindex="0">
+      <div class="drop-icon">📎</div>
+      <div><strong>Trascina qui i file da allegare</strong><br>oppure clicca per sceglierli</div>
+      <input id="fileInput" type="file" multiple hidden>
+    </div>
+    <ul id="fileList" class="filelist"></ul>
+
+    <details id="opts" open>
+      <summary>Opzioni</summary>
+      <label>Compressione
+        <select id="preset">
+          <option value="alta">Alta qualità (riduzione leggera)</option>
+          <option value="bilanciata" selected>Bilanciata (consigliata)</option>
+          <option value="massima">Massima compressione</option>
+          <option value="nessuna">Nessuna</option>
+        </select>
+      </label>
+      <label class="check"><input id="pdfRaster" type="checkbox"> PDF: compressione forte (pagine trasformate in immagini, ideale per scansioni; il testo non sarà più selezionabile)</label>
+      <div class="row">
+        <label>Massimo per mail (MB)
+          <input id="maxMb" type="number" min="1" max="150" step="1" value="18">
+        </label>
+        <label>Dividi i PDF troppo grandi
+          <select id="splitMode">
+            <option value="size" selected>in base alla dimensione</option>
+            <option value="pages">ogni N pagine</option>
+          </select>
+        </label>
+      </div>
+      <label id="pagesBox" class="hidden">Pagine per parte
+        <input id="pagesPer" type="number" min="1" value="20">
+      </label>
+      <p class="hint">18 MB è un valore prudente: la mail con allegati pesa circa un terzo in più e molti server rifiutano messaggi oltre 20–25 MB.</p>
+    </details>
+
+    <button id="btnRun" class="primary" disabled>Ottimizza</button>
+
+    <div id="progressBox" class="hidden">
+      <div class="bar"><div id="bar"></div></div>
+      <div id="progressText" class="hint"></div>
+    </div>
+
+    <div id="results" class="hidden"></div>
+    <div id="error" class="error hidden"></div>
+  </section>
+
+  <script src="lib/pdf-lib.min.js"></script>
+  <script src="lib/jszip.min.js"></script>
+  <script src="compress.js"></script>
+  <script src="taskpane.js"></script>
+</body>
+</html>
